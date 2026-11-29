@@ -13,9 +13,10 @@ Legend: `[x]` done · `[ ]` to do · **P0** blocks launch · **P1** soon after l
 | Mockup screen             | Route          | Sections                                                                                                                             |
 | ------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Home (Overview)           | `/`            | Hero with portrait and availability badge, impact metrics, core clinical focus (3 specialties), featured testimonial, consult banner |
-| About & Credentials       | `/about`       | Intro with portrait, background and approach, credentials (3), education and training (5), hospital affiliations (9), awards, research, continuing education, consult CTA |
-| Specialties & Services    | `/specialties` | Header (outcome strip hidden until figures are verified), specialties (4), diagnosis, who we help (3), care journey (3 steps), inquiries CTA |
-| Clinic & Booking          | `/clinic`      | Header with availability; location, hours, access and contacts beside the NowServing booking card; testimonials (hidden while empty). The facility gallery is gone until real photos exist, and the request form is parked |
+| About & Credentials       | `/about`       | Intro with portrait, background and approach, credentials (4), education and training (5, no dates), hospital affiliations (9), consult CTA. Awards, research and continuing education were removed at the doctor's request (2026-11-29) |
+| Specialties & Services    | `/specialties` | Header (outcome strip hidden until figures are verified), specialties (5, wound care added 2026-11-29), diagnosis, who we help (3), care journey (3 steps), inquiries CTA |
+| Clinic & Booking          | `/clinic`      | Header with availability; location (with directions and the Google Maps listing), hours, access and contacts beside the NowServing booking card; testimonials (hidden while empty). The facility gallery is gone until real photos exist, and the request form is parked |
+| FAQs                      | `/faq`         | Not in the mockups; added 2026-11-29. Long Document: booking and visits (5), treatment (5), closing call to action, FAQPage structured data |
 
 Supporting routes, not in the mockups but needed: `/privacy`, `/medical-disclaimer`, a 404 page, `sitemap.xml`, `robots.txt`, a web manifest, icons, and an Open Graph image for every page.
 
@@ -30,7 +31,7 @@ Every "Book consultation" or "Schedule…" CTA goes to the doctor's SeriousMD pr
 | Primary teal `#57f1db` on `#003731`                                    | `--primary` / `--primary-foreground`, `--ring`                                                      |
 | Secondary bio-cyan `#7bd0ff`                                           | `--info`, used only for the primary button's hover and the second canvas bloom (one accent per view). Tertiary `#67f0dc` is nearly identical to primary, so it maps to primary |
 | Outline `#859490` (placeholders), error `#ffb4ab`                      | `--outline` → `placeholder:text-outline`, `--destructive`                                           |
-| Plus Jakarta Sans for everything                                       | `next/font/google` registered as `--font-sans`; Geist removed                                       |
+| Plus Jakarta Sans for everything                                       | `next/font/google` registered as `--font-sans`. Replaced on 2026-11-29, at the owner's request for sharper, roman-style type, by Newsreader (display and headline sizes, `--font-heading`) and Geist (text, `--font-sans`) |
 | 14-step type scale (display-lg … label-sm), with mobile display sizes  | `text-display`, `text-headline-xl` … `text-label-sm` in `@theme`; display and headline-xl step down below `md` |
 | Radius: controls 8px, cards 12px, media 16px, pills full               | `--radius: 0.5rem` → `rounded-lg` 8px, `rounded-xl` ≈ 11px, `rounded-2xl` ≈ 14px                     |
 | Elevation: tonal layers, frosted cards, teal glow instead of shadows   | Tonal layers only. The Hallmark pass cut the glass, glow and orbs; blur stays on the floating nav, and two fixed canvas blooms remain |
@@ -43,7 +44,7 @@ Since the Hallmark pass, `globals.css` stores these colours as OKLCH equivalents
 
 1. **Mobile navigation added.** The mockups hide the nav below `lg` and offer no menu, so phones can't reach other pages. The build adds a Sheet menu.
 2. **Icon font replaced with Lucide.** Material Symbols is a large render-blocking font that shows ligature text (`calendar_month`) until it loads. Lucide is tree-shaken SVG.
-3. **Portrait and logo.** Both are private Stitch assets (HTTP 403) and the portrait shows a fictional person. The build uses a monogram portrait placeholder that switches to a photo once `doctor.portrait` is set, and an SVG pulse logo that also serves as the favicon.
+3. **Portrait and logo.** Both are private Stitch assets (HTTP 403) and the portrait shows a fictional person. The build uses a monogram portrait placeholder that switches to a photo once `doctor.portrait` is set, and an SVG pulse logo that also serves as the favicon (a bone mark replaced it on 2026-11-29, at the doctor's request).
 4. **Contact data consolidated.** The mockups use three phone numbers, two clinic addresses (Suite 740 / Suite 400) and two conflicting schedules. One set lives in `src/config/site.ts`.
 5. **Dead links wired up.** All `#` links point to real routes or anchors. "Patient Portal" (footer) and the avatar icon (header) only render once a portal URL is configured, so no link goes nowhere.
 6. **Semantics fixed.** Metric cards used `h3` straight after `h1`, and the footer used `h4`. Heading levels now follow the outline, decorative icons are hidden from screen readers, star ratings have a text label, and there's a skip link.
@@ -78,7 +79,7 @@ Decided during the build:
 - Real facility photos. The Vance-branded and cardiac samples are deleted; the specialties page still uses two illustrations (an AI sample and a crop of a stock photo).
 - A favicon set and web manifest polished with the real logo.
 - Analytics and Search Console verification, once the domain is known (verify the domain through DNS), then submit `sitemap.xml`.
-- Local search: claim or create the Google Business Profile for the clinic (category "Orthopedic surgeon"), link it to the site, and keep its name, address, phone and hours identical to the site and SeriousMD, which disagree today. Add the Facebook page's URL to `sameAs` in `src/config/site.ts`, and link the site from the Facebook page and SeriousMD profile.
+- Local search: claim or create the Google Business Profile for the clinic (category "Orthopedic surgeon"), link it to the site by setting `site.location.googleProfileUrl` (until then the Maps links open the hospital's own listing), and keep its name, address, phone and hours identical to the site and SeriousMD, which disagree today. Add the Facebook page's URL to `sameAs` in `src/config/site.ts`, and link the site from the Facebook page and SeriousMD profile.
 - Performance budget check on the deployed URL: LCP under 2.5s, CLS under 0.1.
 
 ### P2: optional refinements (owner's call)
@@ -139,9 +140,12 @@ The Hallmark pass removed the templated tells the `frontend-design` skill had fl
 ### Remaining before launch (needs the owner, see section 6)
 
 - [x] Replace the sample persona with Dr. Kris Raymund A. Francisco's CV (2026-10-31): credentials, training, hospitals, awards, research, recent courses, languages, contact details and a portrait cropped from `public/images/doc-kris-profile.jpg`. Sample testimonials and outcome figures are removed; their sections hide while empty
-- [ ] Confirm with the doctor: publishing the CV's mobile number and Gmail address (or a clinic line instead), the clinic address and hours, and the conditions listed under each specialty
-- [ ] Two CV entries disagree with themselves: "Most Outstanding Orthopaedic Resident" nominee is dated November 2020 but named the POA 70th convention (the 71st was 2020), and "Outstanding Surgery Intern" says C.Y. 2015–2016 though the clerkship ran April 2014 – March 2015. The site shows 2020 for the first and no year for the second
-- [ ] Real logo and facility photos
+- [x] Doctor's notes applied (2026-11-29): clinic phone 0949-824-9682, hours Tuesday 1:00 – 4:00 PM only, no public email for now, the clinic location linked to Google Maps, Newsreader and Geist type, FPOSSM added to the credentials and post-nominals, training dates and lengths removed, awards, research and continuing education removed, wound care added to the specialties, a bone mark instead of the pulse logo, and a new `/faq` page
+- [ ] Confirm with the doctor: the clinic address (still from a public listing), the conditions listed under each specialty (wound care's scope especially), and the drafted FAQ answers. Fees, HMO and PhilHealth, and referral questions wait for the doctor's own answers
+- [ ] An email address for patients, if the doctor wants one shown (`site.contact.email`)
+- [ ] The clinic's Google Business Profile link (`site.location.googleProfileUrl`)
+- [x] ~~Two CV award entries disagree with themselves~~: moot since awards came off the site (2026-11-29)
+- [ ] Real facility photos, and a professional logo if the practice has one (the bone mark stands in)
 - [ ] Set `NEXT_PUBLIC_SITE_URL` in production
 - [ ] Bring back the on-site request form (`ConsultationRequestCard` with the `requestConsultation` action) once requests have a destination: set `CONSULTATION_WEBHOOK_URL`, restore the privacy policy's form section, and send a test request end to end
 - [ ] Legal review of the privacy policy, disclaimer, testimonials and outcome claims for the practice's jurisdiction

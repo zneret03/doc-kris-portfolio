@@ -11,7 +11,7 @@ atmospheric — dark canvas, two quiet blooms, one accent, plain-English display
 ## Macrostructure family
 
 - **Marketing pages** (`/`, `/specialties`, `/clinic`): **Split Studio**. Content blocks divide the row: text on one side, proof (portrait, photography, a highlights list, the form) on the other, alternating direction down the page. Archetypes that vary per page: H2 split hero, T4 stat strip, F3 spec rows, T1 pull quote, F4 step sequence. No archetype repeats within a page.
-- **Content pages** (`/about`, `/privacy`, `/medical-disclaimer`): **Long Document**. A single 65ch column, inline section heads, typographic links instead of buttons. `/about` carries the portrait in a margin column on wide screens.
+- **Content pages** (`/about`, `/faq`, `/privacy`, `/medical-disclaimer`): **Long Document**. A single 65ch column, inline section heads, typographic links instead of buttons. `/about` carries the portrait in a margin column on wide screens.
 - **App pages**: none.
 
 ## Theme
@@ -37,9 +37,10 @@ Accent placement: primary CTA fill, links, small tags, the availability dot, foc
 
 ## Typography
 
-- Display: Plus Jakarta Sans 700 (`text-display-lg`) and 600 (`text-headline-*`), roman only, tracking −0.03em to −0.01em.
-- Body: Plus Jakarta Sans 400 (`text-body-*`), labels 600 (`text-label-*`).
-- Mono: none. One family is the atmospheric voice.
+- Display: Newsreader, a sharp roman serif with an optical-size axis, at 500 for `text-display-lg` and `text-headline-xl` … `-md`, and 600 for `text-headline-sm`, which also steps up to 1.375rem to make up for the serif's smaller x-height. Roman only, tracking −0.02em to −0.005em. The wordmark sets in Newsreader 600 too. Chosen in November 2026, when the owner asked for sharper, roman-style type than Plus Jakarta Sans.
+- Body: Geist 400 (`text-body-*`), titles 500 to 600 (`text-title-md`), labels 600 (`text-label-*`), tracking close to normal (0 to 0.02em).
+- The serif belongs to the scale, not the tag: a base-layer rule in `globals.css` sets every `text-display-*` and `text-headline-*` element in Newsreader, so headings need no font class, and title size and below stay in Geist.
+- Mono: none. Two families, display and text.
 - Type scale anchor: `--text-display-lg` = 3.5rem (2.25rem below `md`). Full scale in `src/app/globals.css` `@theme`.
 - Sentence case for every label. No tracked uppercase, no italic headings or quotes.
 
@@ -79,9 +80,9 @@ Tailwind's 4-point scale. Sections vary their rhythm (hero `pt-6 pb-14 → lg:pt
 
 ## What pages MUST share
 
-- The wordmark (pulse mark + name).
+- The wordmark (bone mark + name in Newsreader).
 - The accent and its placement (≤ 5 % of any viewport, excluding the blooms).
-- Plus Jakarta Sans, roman.
+- Newsreader for display and headlines, Geist for text, both roman.
 - The CTA voice (pill primary, typographic secondary).
 - Section heading rhythm: S2 hanging heads — an `h2`, optionally a one-line lede. **No eyebrows.**
 - N5 nav and Ft5 footer.
@@ -115,8 +116,8 @@ Drop-in formats for re-using this design system elsewhere. The live source is `s
   --color-accent-hover: oklch(82.1% 0.106 234.3);
   --color-focus:      oklch(87.2% 0.133 181.9);
 
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body:    "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", ui-serif, Georgia, serif;
+  --font-body:    "Geist", ui-sans-serif, system-ui, sans-serif;
 
   --space-3xs: 0.25rem;  --space-2xs: 0.5rem;  --space-xs: 0.75rem;
   --space-sm:  1rem;     --space-md:  1.5rem;  --space-lg: 2rem;
@@ -138,12 +139,12 @@ Drop-in formats for re-using this design system elsewhere. The live source is `s
   --color-paper:   oklch(18.9% 0.030 268.5);
   --color-ink:     oklch(91.6% 0.028 276.8);
   --color-accent:  oklch(87.2% 0.133 181.9);
-  --font-display:  "Plus Jakarta Sans", sans-serif;
-  --font-body:     "Plus Jakarta Sans", sans-serif;
+  --font-display:  "Newsreader", serif;
+  --font-body:     "Geist", sans-serif;
   --text-display-lg: 3.5rem;
   --text-display-lg--line-height: 4rem;
-  --text-display-lg--letter-spacing: -0.03em;
-  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 500;
   --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
 }
 ```
@@ -159,8 +160,8 @@ Drop-in formats for re-using this design system elsewhere. The live source is `s
     "accent-ink": { "$value": "oklch(30.2% 0.054 183.2)", "$type": "color" }
   },
   "font": {
-    "display": { "$value": "Plus Jakarta Sans", "$type": "fontFamily" },
-    "body":    { "$value": "Plus Jakarta Sans", "$type": "fontFamily" }
+    "display": { "$value": "Newsreader", "$type": "fontFamily" },
+    "body":    { "$value": "Geist", "$type": "fontFamily" }
   },
   "space": {
     "md": { "$value": "1.5rem", "$type": "dimension" }

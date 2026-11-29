@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Accessibility, Clock, MapPin } from "lucide-react";
 
 import { textLinkClassName } from "@/components/text-link";
-import { directionsUrl, formatAddressLines, site } from "@/config/site";
+import { directionsUrl, formatAddressLines, mapsUrl, site } from "@/config/site";
 import { accessibilityNote } from "@/features/clinic/content";
 
 function Detail({ icon: Icon, term, children }: { icon: LucideIcon; term: string; children: React.ReactNode }) {
@@ -27,23 +27,26 @@ export function ClinicInfoCards({ className }: { className?: string }) {
         <Detail icon={MapPin} term="Clinic location">
           <span className="text-foreground">{site.location.building}</span>
           <address className="not-italic">
-            {formatAddressLines().map((line) => (
+            {[site.location.name, ...formatAddressLines()].map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </address>
           <span>{site.location.entrance}</span>
-          <a
-            href={directionsUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${textLinkClassName} mt-1 self-start`}
-          >
-            Get directions
-            <span className="sr-only"> (opens Google Maps in a new tab)</span>
-            <span aria-hidden>→</span>
-          </a>
+          {/* Both open the location's Google listing: directions to it, and
+              the listing itself with its photos, reviews and hours */}
+          <span className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+            <a href={directionsUrl()} target="_blank" rel="noopener noreferrer" className={textLinkClassName}>
+              Get directions
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              <span aria-hidden>→</span>
+            </a>
+            <a href={mapsUrl()} target="_blank" rel="noopener noreferrer" className={textLinkClassName}>
+              View on Google Maps
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </span>
         </Detail>
         <Detail icon={Clock} term="Office hours">
           {regularHours.map((row) => (

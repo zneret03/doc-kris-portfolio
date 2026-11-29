@@ -1,12 +1,13 @@
 import Link from "next/link";
 
+import { brandMark } from "@/config/brand-mark";
 import { doctorName } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-// Pulse-line mark. src/app/icon.svg is the same drawing with fixed colors.
+// Bone mark in its tile. src/app/icon.svg is the same drawing with fixed colors.
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden className={cn("size-8", className)}>
+    <svg viewBox={brandMark.viewBox} fill="none" aria-hidden className={cn("size-8", className)}>
       <rect
         x="0.75"
         y="0.75"
@@ -17,17 +18,17 @@ export function BrandMark({ className }: { className?: string }) {
         strokeWidth="1.5"
       />
       <path
-        d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26"
+        d={brandMark.path}
         className="stroke-primary"
-        strokeWidth="2.25"
-        strokeLinecap="round"
+        strokeWidth={brandMark.strokeWidth}
         strokeLinejoin="round"
       />
     </svg>
   );
 }
 
-// The wordmark doubles as the home link.
+// The wordmark doubles as the home link. The name is set in the serif, like
+// the headings.
 export function Logo({ className }: { className?: string }) {
   return (
     <Link
@@ -38,7 +39,7 @@ export function Logo({ className }: { className?: string }) {
       )}
     >
       <BrandMark />
-      <span className="text-title-md font-semibold tracking-tight text-foreground">{doctorName}</span>
+      <span className="font-heading text-title-md font-semibold text-foreground">{doctorName}</span>
     </Link>
   );
 }

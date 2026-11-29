@@ -1,4 +1,4 @@
-import { doctorFullName, site } from "@/config/site";
+import { doctorFullName, mapsUrl, site } from "@/config/site";
 import { absoluteUrl } from "@/lib/site-url";
 
 // schema.org JSON-LD builders. Pages pass in page-specific data; nothing
@@ -45,8 +45,9 @@ export function physicianJsonLd(): JsonLdObject {
     image: absoluteUrl("/opengraph-image"),
     logo: absoluteUrl("/apple-icon"),
     telephone: site.contact.phone.e164,
-    email: site.contact.email,
+    ...(site.contact.email ? { email: site.contact.email } : {}),
     address: postalAddress(),
+    hasMap: mapsUrl(),
     medicalSpecialty: ["https://schema.org/Musculoskeletal", "https://schema.org/Surgical"],
     hospitalAffiliation: site.hospitals.map((name) => ({ "@type": "Hospital", name })),
     isAcceptingNewPatients: site.availability.acceptingPatients,
@@ -172,5 +173,24 @@ export function contactPageJsonLd({ path, name }: { path: string; name: string }
     url: absoluteUrl(path),
     name,
     mainEntity: { "@id": physicianId() },
+  };
+}
+
+type FaqInput = {
+  path: string;
+  /** Answers as plain text: exactly what the page shows, without markup */
+  questions: { question: string; answer: string }[];
+};
+
+export function faqPageJsonLd({ path, questions }: FaqInput): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    url: absoluteUrl(path),
+    mainEntity: questions.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
   };
 }

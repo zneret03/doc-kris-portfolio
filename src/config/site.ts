@@ -1,12 +1,21 @@
 // Practice-wide facts used by the layout, pages, SEO and social images.
-// Credentials, languages, hospitals and contact details come from Dr.
-// Francisco's CV (2026); the clinic address and hours from a public listing.
+// Credentials, languages and hospitals come from Dr. Francisco's CV (2026);
+// the phone, hours and the POSSM fellowship from the doctor's notes
+// (November 2026); the clinic address from a public listing.
 
 export type PhoneNumber = {
   /** As shown on the page */
   display: string;
   /** E.164, used for tel: links and structured data */
   e164: string;
+};
+
+export type ContactDetails = {
+  phone: PhoneNumber;
+  /** Null hides the email everywhere: clinic page, privacy policy, structured data */
+  email: string | null;
+  /** Local emergency number, used in the medical disclaimer and FAQs */
+  emergencyNumber: string;
 };
 
 export type OpeningHours = {
@@ -18,7 +27,7 @@ export type OpeningHours = {
 };
 
 export const site = {
-  name: "Dr. Kris Francisco, MD, DPBO, FPOA",
+  name: "Dr. Kris Francisco, MD, DPBO, FPOA, FPOSSM",
   /** Search titles and descriptions use "orthopedic", the spelling people search with */
   searchTitle: "Orthopedic Surgeon in Iloilo City",
   description:
@@ -31,7 +40,7 @@ export const site = {
     familyName: "Francisco",
     /** Full name as it appears on the CV, for the profile and structured data */
     legalName: "Kris Raymund A. Francisco",
-    postNominals: "MD, DPBO, FPOA",
+    postNominals: "MD, DPBO, FPOA, FPOSSM",
     initials: "KF",
     jobTitle: "Orthopaedic Surgeon",
     specialty: "Sports medicine, arthritis & orthopaedics",
@@ -47,17 +56,17 @@ export const site = {
   },
 
   contact: {
-    // The doctor's own mobile and email from the CV. Swap in a clinic or
-    // secretary line here if patients shouldn't call the doctor directly.
-    // Hyphens, not spaces: this typeface's narrow space barely separates digits.
-    phone: { display: "0943-497-7849", e164: "+639434977849" } satisfies PhoneNumber,
-    email: "dockrisfrancisco@gmail.com",
-    /** Local emergency number, used in the medical disclaimer */
+    // The clinic number from the doctor's notes (November 2026), written with
+    // hyphens the way local mobile numbers usually are.
+    phone: { display: "0949-824-9682", e164: "+639498249682" } satisfies PhoneNumber,
+    // No public email for now: the doctor's notes leave it blank. Set an
+    // address here to show it again.
+    email: null as string | null,
     emergencyNumber: "911",
-  },
+  } satisfies ContactDetails,
 
-  // Address and hours from a public clinic directory listing (clinicfinderph.com):
-  // confirm both with the clinic before launch. The hospital name follows the CV.
+  // The address comes from a public clinic directory listing (clinicfinderph.com):
+  // confirm it with the clinic before launch. The hospital name follows the CV.
   location: {
     name: "Healthway Qualimed Hospital",
     building: "Orthopaedic Clinic, 3rd floor",
@@ -69,18 +78,19 @@ export const site = {
     entrance: "Ask at the main lobby for the 3rd-floor orthopaedic clinic",
     /** IANA zone used to decide which preferred dates are in the past */
     timeZone: "Asia/Manila",
+    /**
+     * The clinic's Google Business Profile link (its Google Maps share link).
+     * While it's null, the Maps links open the hospital's own Google listing.
+     */
+    googleProfileUrl: null as string | null,
   },
 
+  // Clinic hours from the doctor's notes (November 2026)
   hours: [
     {
       label: "Tuesday",
-      value: "3:00 – 5:00 PM",
-      schedule: { days: ["Tuesday"], opens: "15:00", closes: "17:00" },
-    },
-    {
-      label: "Thursday & Friday",
-      value: "10:00 AM – 12:00 PM",
-      schedule: { days: ["Thursday", "Friday"], opens: "10:00", closes: "12:00" },
+      value: "1:00 – 4:00 PM",
+      schedule: { days: ["Tuesday"], opens: "13:00", closes: "16:00" },
     },
   ] satisfies OpeningHours[],
 
@@ -111,6 +121,7 @@ export const site = {
     { href: "/about", label: "About & credentials", short: "About" },
     { href: "/specialties", label: "Specialties & services", short: "Specialties" },
     { href: "/clinic", label: "Clinic & booking", short: "Clinic" },
+    { href: "/faq", label: "Frequently asked questions", short: "FAQs" },
   ],
 
   /** Every "Book consultation" link: Dr. Francisco's SeriousMD profile, where patients book online */
@@ -128,6 +139,7 @@ export const site = {
     "Hip and knee replacement",
     "Ultrasound-guided injections",
     "Fracture care",
+    "Wound care",
   ],
 
   /** External patient portal. The footer link and header icon only render when set. */
@@ -152,12 +164,20 @@ export function formatAddressLines(location: typeof site.location = site.locatio
   ];
 }
 
+// The hospital's name leads, so Google resolves the search to its listing
+// (its Google profile) rather than to a bare street address.
+function placeQuery(location: typeof site.location) {
+  return [location.name, location.streetAddress, location.locality].join(", ");
+}
+
+/** The clinic's Google profile, or the hospital's Google Maps listing until it has one */
+export function mapsUrl(location: typeof site.location = site.location) {
+  return (
+    location.googleProfileUrl ??
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(location))}`
+  );
+}
+
 export function directionsUrl(location: typeof site.location = site.location) {
-  const destination = [
-    location.streetAddress,
-    location.locality,
-    location.region,
-    location.postalCode,
-  ].join(", ");
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeQuery(location))}`;
 }

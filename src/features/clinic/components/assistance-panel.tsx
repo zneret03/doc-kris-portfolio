@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { Lock, Mail, PhoneCall } from "lucide-react";
 
 import { IconTile } from "@/components/icon-tile";
-import { site, telHref } from "@/config/site";
+import { site, telHref, type ContactDetails } from "@/config/site";
 import { assistance } from "@/features/clinic/content";
 import { cn } from "@/lib/utils";
 
@@ -36,9 +36,16 @@ function ContactLink({
   );
 }
 
-// One layer: the contact rows are the only surfaces; the note is text.
-export function AssistancePanel({ className }: { className?: string }) {
-  const { phone, email } = site.contact;
+// One layer: the contact rows are the only surfaces; the note is text. The
+// email row shows only while the site lists an email.
+export function AssistancePanel({
+  contact = site.contact,
+  className,
+}: {
+  contact?: ContactDetails;
+  className?: string;
+}) {
+  const { phone, email } = contact;
 
   return (
     <section aria-labelledby="assistance-title" className={cn("flex flex-col gap-6", className)}>
@@ -46,7 +53,9 @@ export function AssistancePanel({ className }: { className?: string }) {
         <h2 id="assistance-title" className="text-headline-md text-foreground sm:text-headline-lg">
           {assistance.title}
         </h2>
-        <p className="max-w-[52ch] text-body-md text-muted-foreground">{assistance.description}</p>
+        <p className="max-w-[52ch] text-body-md text-muted-foreground">
+          {assistance.description(Boolean(email))}
+        </p>
       </div>
       <ul className="flex flex-col gap-3">
         <li>
@@ -57,9 +66,11 @@ export function AssistancePanel({ className }: { className?: string }) {
             value={phone.display}
           />
         </li>
-        <li>
-          <ContactLink href={`mailto:${email}`} icon={Mail} label={assistance.emailLabel} value={email} />
-        </li>
+        {email && (
+          <li>
+            <ContactLink href={`mailto:${email}`} icon={Mail} label={assistance.emailLabel} value={email} />
+          </li>
+        )}
       </ul>
       <p className="flex items-start gap-3 text-body-sm text-muted-foreground">
         <Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />

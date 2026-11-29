@@ -16,6 +16,7 @@ describe("MainNav", () => {
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: "Specialties" })).toHaveAttribute("href", "/specialties");
     expect(screen.getByRole("link", { name: "Clinic" })).toHaveAttribute("href", "/clinic");
+    expect(screen.getByRole("link", { name: "FAQs" })).toHaveAttribute("href", "/faq");
     expect(screen.queryByRole("link", { name: "Overview" })).not.toBeInTheDocument();
   });
 

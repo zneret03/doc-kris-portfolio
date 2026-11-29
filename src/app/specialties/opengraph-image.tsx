@@ -11,6 +11,6 @@ export default function Image() {
     section: "Specialties & services",
     title: specialtiesHeader.title,
     description:
-      "Sports medicine and arthroscopy, hip and knee replacement, ultrasound-guided injections and fracture care.",
+      "Sports medicine and arthroscopy, hip and knee replacement, ultrasound-guided injections, fracture care and wound care.",
   });
 }

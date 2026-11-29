@@ -17,11 +17,15 @@ export type LegalDocument = {
 };
 
 const { contact } = site;
-const contactLine = `${contact.email} or ${contact.phone.display}`;
+// The email appears only while the site lists one (site.contact.email)
+const contactLine = contact.email ? `${contact.email} or ${contact.phone.display}` : contact.phone.display;
+const reachLine = contact.email
+  ? `Email ${contact.email} or call ${contact.phone.display}.`
+  : `Call ${contact.phone.display}.`;
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
-  updated: "October 31, 2026",
+  updated: "November 29, 2026",
   intro: `This policy explains what information ${doctorFullName} collects through this website and how it is used.`,
   sections: [
     {
@@ -33,7 +37,7 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "How it is used",
       paragraphs: [
-        "Details you give the clinic, by phone, by email or through a booking, are used only to arrange appointments and coordinate your care. They are not sold, and they are not used for advertising.",
+        `Details you give the clinic, by phone${contact.email ? ", by email" : ""} or through a booking, are used only to arrange appointments and coordinate your care. They are not sold, and they are not used for advertising.`,
         "Only include health information you're comfortable sending online. You can share details by phone instead.",
       ],
     },
@@ -58,13 +62,13 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "Your choices",
       paragraphs: [
-        `Under the Data Privacy Act of 2012, you can ask to see, correct or delete the information you've sent. Contact ${contactLine}.`,
+        `Under the Data Privacy Act of 2012, you can ask to see, correct or delete the information you've sent. ${reachLine}`,
       ],
     },
     {
       heading: "Contact",
       paragraphs: [
-        `${site.location.name}, ${formatAddressLines().join(", ")}. Email ${contact.email} or call ${contact.phone.display}.`,
+        `${site.location.name}, ${formatAddressLines().join(", ")}. ${reachLine}`,
       ],
     },
   ],

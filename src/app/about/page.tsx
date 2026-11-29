@@ -3,19 +3,16 @@ import { site } from "@/config/site";
 import { AboutCta } from "@/features/about/components/about-cta";
 import { AboutIntro } from "@/features/about/components/about-intro";
 import { AboutPortrait } from "@/features/about/components/about-portrait";
-import { AwardsList } from "@/features/about/components/awards-list";
 import { CareerTimeline } from "@/features/about/components/career-timeline";
-import { ContinuingEducation } from "@/features/about/components/continuing-education";
 import { CredentialsGrid } from "@/features/about/components/credentials-grid";
 import { HospitalAffiliations } from "@/features/about/components/hospital-affiliations";
-import { ResearchList } from "@/features/about/components/research-list";
 import { aboutIntro, careerTimeline, credentials } from "@/features/about/content";
 import { JsonLd } from "@/features/seo/components/json-ld";
 import { pageMetadata } from "@/features/seo/metadata";
 import { breadcrumbJsonLd, profilePageJsonLd } from "@/features/seo/structured-data";
 
 const title = "About & Credentials";
-const description = `${site.doctor.legalName}, ${site.doctor.postNominals}, orthopedic surgeon in ${site.location.locality}: board certification, fellowships, hospital affiliations, awards and research.`;
+const description = `${site.doctor.legalName}, ${site.doctor.postNominals}, orthopedic surgeon in ${site.location.locality}: board certification, fellowships and hospital affiliations.`;
 
 export const metadata = pageMetadata({
   title,
@@ -37,9 +34,6 @@ export default function AboutPage() {
           <CredentialsGrid />
           <CareerTimeline />
           <HospitalAffiliations />
-          <AwardsList />
-          <ResearchList />
-          <ContinuingEducation />
           <AboutCta />
         </article>
         <aside className="hidden lg:col-span-4 lg:col-start-9 lg:block">
