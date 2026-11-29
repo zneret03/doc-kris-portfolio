@@ -3,20 +3,23 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { brandColors, withAlpha } from "@/config/brand-colors";
+import { brandMark } from "@/config/brand-mark";
 import { doctorName, site } from "@/config/site";
 import { getSiteUrl } from "@/lib/site-url";
 
 // Branded 1200×630 share card used by every route's opengraph-image and
-// twitter-image. Rendered at build time; Satori needs WOFF/TTF fonts, so the
-// Plus Jakarta Sans files live next to this module (OFL, see fonts/OFL.txt).
+// twitter-image. Rendered at build time; Satori needs WOFF/TTF fonts, so
+// static cuts live next to this module (OFL, see fonts/OFL.txt): Geist for
+// the text, and Newsreader at its 72pt optical size for the name and title,
+// as on the site.
 
 export const ogImageSize = { width: 1200, height: 630 };
 export const ogImageContentType = "image/png";
 
 const fontDir = join(process.cwd(), "src/features/seo/fonts");
-const [medium, semiBold, bold] = await Promise.all(
-  ["500", "600", "700"].map((weight) =>
-    readFile(join(fontDir, `plus-jakarta-sans-latin-${weight}-normal.woff`)),
+const [sansMedium, sansSemiBold, serifMedium, serifSemiBold] = await Promise.all(
+  ["geist-500", "geist-600", "newsreader-display-500", "newsreader-display-600"].map((file) =>
+    readFile(join(fontDir, `${file}.woff`)),
   ),
 );
 
@@ -53,7 +56,7 @@ export function renderOgImage({ section, title, description }: OgImageInput) {
           backgroundImage:
             `radial-gradient(circle at 90% 8%, ${withAlpha(brandColors.primary, 0.2)}, transparent 45%), radial-gradient(circle at 0% 100%, ${withAlpha(brandColors.info, 0.12)}, transparent 40%)`,
           color: color.foreground,
-          fontFamily: "Plus Jakarta Sans",
+          fontFamily: "Geist",
         }}
       >
         <div
@@ -69,7 +72,7 @@ export function renderOgImage({ section, title, description }: OgImageInput) {
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <svg width="64" height="64" viewBox="0 0 32 32" fill="none">
+            <svg width="64" height="64" viewBox={brandMark.viewBox} fill="none">
               <rect
                 x="0.75"
                 y="0.75"
@@ -81,15 +84,14 @@ export function renderOgImage({ section, title, description }: OgImageInput) {
                 strokeWidth="1.5"
               />
               <path
-                d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26"
+                d={brandMark.path}
                 stroke={color.primary}
-                strokeWidth="2.25"
-                strokeLinecap="round"
+                strokeWidth={brandMark.strokeWidth}
                 strokeLinejoin="round"
               />
             </svg>
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <span style={{ fontSize: 30, fontWeight: 700 }}>{doctorName}</span>
+              <span style={{ fontFamily: "Newsreader", fontSize: 32, fontWeight: 600 }}>{doctorName}</span>
               <span style={{ fontSize: 19, fontWeight: 500, color: color.muted }}>
                 {site.doctor.postNominals}, {site.doctor.jobTitle.toLowerCase()}
               </span>
@@ -121,10 +123,11 @@ export function renderOgImage({ section, title, description }: OgImageInput) {
           <span style={{ fontSize: 22, fontWeight: 600, color: color.primary }}>{section}</span>
           <span
             style={{
-              fontSize: 66,
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: "-0.03em",
+              fontFamily: "Newsreader",
+              fontSize: 72,
+              fontWeight: 500,
+              lineHeight: 1.05,
+              letterSpacing: "-0.02em",
               maxWidth: 1000,
             }}
           >
@@ -167,9 +170,10 @@ export function renderOgImage({ section, title, description }: OgImageInput) {
     {
       ...ogImageSize,
       fonts: [
-        { name: "Plus Jakarta Sans", data: medium, weight: 500, style: "normal" },
-        { name: "Plus Jakarta Sans", data: semiBold, weight: 600, style: "normal" },
-        { name: "Plus Jakarta Sans", data: bold, weight: 700, style: "normal" },
+        { name: "Geist", data: sansMedium, weight: 500, style: "normal" },
+        { name: "Geist", data: sansSemiBold, weight: 600, style: "normal" },
+        { name: "Newsreader", data: serifMedium, weight: 500, style: "normal" },
+        { name: "Newsreader", data: serifSemiBold, weight: 600, style: "normal" },
       ],
     },
   );

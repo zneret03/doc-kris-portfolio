@@ -2,7 +2,7 @@
 
 # doc-kris-portfolio
 
-Portfolio website for an orthopaedic surgeon, **Dr. Kris Raymund A. Francisco, MD, DPBO, FPOA** (sports medicine and hip and knee replacement, Iloilo City), built from the Stitch "Clinical Midnight" mockups (dark only). Credentials, training, hospitals, awards and research come from the doctor's 2026 CV. Every practice fact lives in `src/config/site.ts` and in each feature's `content.ts`. Plan and the owner inputs still needed: `.claude/priorities-and-action-items.md`. The design system is locked in `design.md` at the root; `.claude/hallmark-audit.md` records the AI-slop audit that produced it.
+Portfolio website for an orthopaedic surgeon, **Dr. Kris Raymund A. Francisco, MD, DPBO, FPOA, FPOSSM** (sports medicine and hip and knee replacement, Iloilo City), built from the Stitch "Clinical Midnight" mockups (dark only). Credentials, training and hospitals come from the doctor's 2026 CV; the phone, hours, POSSM fellowship, wound care and FAQs from the doctor's notes (November 2026). Training dates, awards, research and continuing education stay off the site at the doctor's request. Every practice fact lives in `src/config/site.ts` and in each feature's `content.ts`. Plan and the owner inputs still needed: `.claude/priorities-and-action-items.md`. The design system is locked in `design.md` at the root; `.claude/hallmark-audit.md` records the AI-slop audit that produced it.
 
 ## Stack
 
@@ -10,7 +10,7 @@ Portfolio website for an orthopaedic surgeon, **Dr. Kris Raymund A. Francisco, M
 - `cacheComponents` and `partialPrefetching` are on in `next.config.ts` (see Next.js rules)
 - Tailwind CSS v4 through `@tailwindcss/turbopack`. There is no `tailwind.config` or `postcss.config`; the theme lives in `src/app/globals.css`
 - shadcn/ui on **Base UI** (`base-nova` style, Lucide icons), configured in `components.json`
-- Plus Jakarta Sans via `next/font`
+- Newsreader (display and headline sizes, wordmark) and Geist (text) via `next/font`
 - Jest 30 + React Testing Library (jsdom) for unit tests
 - yarn 1. Use `yarn` only, never npm or pnpm, so `yarn.lock` stays the single lockfile
 
@@ -42,9 +42,10 @@ src/
 │   └── *.tsx             # shared composites: section heading, CTA panel, text link, pill…
 ├── config/
 │   ├── site.ts           # practice facts: doctor, contact, location, hours, nav
-│   └── brand-colors.ts   # hex mirror of the theme for metadata, manifest and image routes
+│   ├── brand-colors.ts   # hex mirror of the theme for metadata, manifest and image routes
+│   └── brand-mark.ts     # the bone mark's SVG path for the logo, icons and share images
 ├── features/
-│   └── <feature>/        # home, about, specialties, clinic, legal, seo
+│   └── <feature>/        # home, about, specialties, clinic, faq, legal, seo
 │       ├── components/   # UI used only by this feature, tests beside each file
 │       ├── content.ts    # static copy and data for the feature
 │       ├── data.ts       # async data loading ("server-only", "use cache"), when needed
@@ -112,7 +113,7 @@ AGENTS.md applies: read the relevant guide in `node_modules/next/dist/docs/` bef
   - links that look like buttons put `buttonVariants()` on a `<Link>`; never `<Button render={<a />}>`, because Base UI forces `role="button"`. Our `buttonVariants()` already merges classes, so `buttonVariants({ size: "xl", className: "w-full" })` is safe
   - `import { cn } from "@/lib/utils"`, never from `"cn"` (lint enforces). After `shadcn add`, fix the generated import
 - **Design:** `design.md` is the locked design system. Read it before any visual change; where it disagrees with the Stitch mockups, it wins. A new page takes the macrostructure `design.md` assigns to its type (Split Studio for marketing pages, Long Document for content pages) and never repeats an archetype within the page. Use the `frontend-design` skill for copy and direction, then check the result against the Hallmark slop test (`.agents/skills/hallmark/references/slop-test.md`).
-- **Theme (Clinical Midnight):** OKLCH tokens live in `src/app/globals.css`. Surfaces step `bg-background` → `bg-surface-lowest`, `-low`, `-container`, `-high`, `-highest`, and elevation comes from that lightness, not shadows (`shadow-float` on the nav pill is the only one). Teal `primary` is the only accent: CTA fill, links, small tags, the availability dot, focus. Cyan `info` is only the primary button's hover and the second canvas bloom. Type uses the design scale: `text-display-lg` (pair it with `text-display-lg-mobile` below `md`), `text-headline-*`, `text-title-md`, `text-body-*`, `text-label-*`. No raw palette classes or colour literals in components; values needed outside CSS come from `src/config/brand-colors.ts`. A new `--text-*` or `--shadow-*` token must also be registered in `src/lib/utils.ts`; `utils.test.ts` checks this.
+- **Theme (Clinical Midnight):** OKLCH tokens live in `src/app/globals.css`. Surfaces step `bg-background` → `bg-surface-lowest`, `-low`, `-container`, `-high`, `-highest`, and elevation comes from that lightness, not shadows (`shadow-float` on the nav pill is the only one). Teal `primary` is the only accent: CTA fill, links, small tags, the availability dot, focus. Cyan `info` is only the primary button's hover and the second canvas bloom. Type uses the design scale: `text-display-lg` (pair it with `text-display-lg-mobile` below `md`), `text-headline-*`, `text-title-md`, `text-body-*`, `text-label-*`. Display and headline sizes set in Newsreader automatically (a base-layer rule in `globals.css`); title size and below set in Geist, so headings need no font class. No raw palette classes or colour literals in components; values needed outside CSS come from `src/config/brand-colors.ts`. A new `--text-*` or `--shadow-*` token must also be registered in `src/lib/utils.ts`; `utils.test.ts` checks this.
 - **Chrome and calls to action:** the header is the N5 floating pill (`site-header.tsx`), the footer is the Ft5 statement (`site-footer.tsx`), and `<AmbientGlow />` renders the canvas blooms once in the root layout. One primary action per view: a teal pill from `buttonVariants({ size: "xl" })`. Secondary actions are typographic links: `<TextLink>` or `textLinkClassName` from `@/components/text-link`.
 - **Never:** eyebrows or kickers above headings, gradient text, italic display type or quotes, glass cards (blur only on the floating nav), decorative orbs or pulsing dots, icon tiles above headings (`IconTile` sits only beside contact details), equal three-column card grids, `transition-all`, hover scale or lift, Title Case or tracked-uppercase labels. Labels are sentence case. Motion is colour transitions only and respects `prefers-reduced-motion` (`motion-reduce:transition-none`, `motion-safe:`).
 - **Accessibility floor:** semantic landmarks and headings, labelled controls, alt text, a skip link, and no content cut off by `truncate` on small screens. Focus uses the `focus-ring` utility (a 2 px outline); never a `ring-*` box-shadow focus style, which vanishes in forced-colors mode. Clickable text never wraps to two lines between 320 and 1920 px: shorten the label or add `whitespace-nowrap`. Form fields reserve one line for their error message.

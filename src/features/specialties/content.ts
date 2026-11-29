@@ -12,7 +12,7 @@ import { site } from "@/config/site";
 export const specialtiesHeader = {
   title: "Specialties & clinical services",
   subtitle:
-    "Orthopaedic care for sports injuries, arthritis and broken bones, starting with the least invasive treatment that will work.",
+    "Orthopaedic care for sports injuries, arthritis, broken bones and slow-healing wounds, starting with the least invasive treatment that will work.",
 };
 
 export type Outcome = { value: string; unit?: string; label: string };
@@ -22,7 +22,7 @@ export const outcomes: Outcome[] = [];
 
 export const specialtiesIntro = {
   title: "Core specialties",
-  description: "From injections and casting to keyhole surgery and joint replacement.",
+  description: "From injections, casting and wound care to keyhole surgery and joint replacement.",
 };
 
 export type Specialty = {
@@ -35,8 +35,9 @@ export type Specialty = {
   note: string;
 };
 
-// Services from the CV. The conditions listed are the usual reasons for each
-// treatment: confirm them with Dr. Francisco.
+// Services from the CV, plus wound care from the doctor's notes (November
+// 2026). The conditions listed are the usual reasons for each treatment:
+// confirm them with Dr. Francisco, wound care's scope especially.
 export const specialties: Specialty[] = [
   {
     id: "sports-medicine",
@@ -88,7 +89,20 @@ export const specialties: Specialty[] = [
       "Surgical fixation, including intramedullary nailing",
       "Follow-up X-rays until the bone has healed",
     ],
-    note: "Research on bone healing in femoral fractures",
+    note: "Orthopaedic residency at Western Visayas Medical Center",
+  },
+  {
+    id: "wound-care",
+    title: "Wound care",
+    tag: "Wound healing",
+    description:
+      "Wounds that are slow to heal or have become infected, such as diabetic foot wounds, are cleaned, dressed and checked regularly until they close, with surgical cleaning when damaged tissue has to be removed.",
+    highlights: [
+      "Diabetic foot wounds and ulcers",
+      "Infected, slow-healing and post-surgical wounds",
+      "Debridement (removing damaged tissue) and dressings",
+    ],
+    note: "Follow-up visits until the wound has closed",
   },
 ];
 

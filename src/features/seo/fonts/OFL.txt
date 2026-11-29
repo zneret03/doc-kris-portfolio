@@ -1,4 +1,5 @@
-Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans) PlusJakartaSans-Italic[wght].ttf: Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font): geist-500.woff, geist-600.woff
+Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader): newsreader-display-500.woff, newsreader-display-600.woff (the 72pt optical size)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

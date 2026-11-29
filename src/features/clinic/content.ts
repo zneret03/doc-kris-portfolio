@@ -29,8 +29,9 @@ export const patientTestimonials: ClinicTestimonial[] = [];
 
 export const assistance = {
   title: "Questions before you book?",
-  description:
-    "Call or email to ask about clinic schedules, what to bring or a second opinion. For a serious injury that can't wait, go to the nearest emergency department.",
+  // Mentions email only while the site lists one (site.contact.email)
+  description: (hasEmail: boolean) =>
+    `${hasEmail ? "Call or email" : "Call"} to ask about clinic schedules, what to bring or a second opinion. For a serious injury that can't wait, go to the nearest emergency department.`,
   phoneLabel: "Phone",
   emailLabel: "Email",
   privacy: {

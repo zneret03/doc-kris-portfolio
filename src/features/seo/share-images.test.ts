@@ -18,7 +18,7 @@ describe("share images", () => {
   const routes = findPages(appDir).map((page) => relative(appDir, dirname(page)) || "/");
 
   it("finds the site's pages", () => {
-    expect(routes).toEqual(expect.arrayContaining(["/", "about", "clinic", "specialties"]));
+    expect(routes).toEqual(expect.arrayContaining(["/", "about", "clinic", "faq", "specialties"]));
   });
 
   it.each(routes)("%s has an opengraph-image and a twitter-image", (route) => {

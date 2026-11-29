@@ -8,5 +8,17 @@
     "nav": "N5 floating pill",
     "footer": "Ft5 statement",
     "brief": "Dr. Julian Vance · cardiothoracic surgeon portfolio and consultation booking"
+  },
+  {
+    "date": "2026-11-29",
+    "verb": "redesign /faq (frontend-design skill)",
+    "macrostructure": "Long Document with sticky hanging group heads (S2)",
+    "theme": "Clinical Midnight (owner's palette); Newsreader display + Geist text",
+    "enrichment": "none",
+    "nav": "N5 floating pill",
+    "footer": "Ft5 statement",
+    "brief": "Dr. Kris Francisco · patient FAQs; the owner called the first version AI slop (uniform Q/A blocks, arrow-link rows, a stock closing CTA)",
+    "moves": "answer-first: one-line short answer in Newsreader under each question; inline links instead of arrow-link rows; one raised panel for the emergency answer; no accordion, no closing CTA section",
+    "critique": "P4 H4 E4 S4 R5 V4"
   }
 ]

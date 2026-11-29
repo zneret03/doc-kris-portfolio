@@ -1,6 +1,7 @@
 /** @jest-environment node */
 import {
   breadcrumbJsonLd,
+  faqPageJsonLd,
   medicalWebPageJsonLd,
   physicianJsonLd,
   profilePageJsonLd,
@@ -37,23 +38,23 @@ describe("physicianJsonLd", () => {
         "@type": "Physician",
         "@id": `${ORIGIN}/#physician`,
         url: `${ORIGIN}/`,
-        telephone: "+639434977849",
+        telephone: "+639498249682",
         isAcceptingNewPatients: true,
         sameAs: ["https://seriousmd.com/doc/kris-raymund-francisco"],
         address: expect.objectContaining({ "@type": "PostalAddress", postalCode: "5000" }),
+        hasMap: expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Healthway/),
       }),
     );
     expect(data.openingHoursSpecification).toEqual([
-      expect.objectContaining({ dayOfWeek: ["https://schema.org/Tuesday"], opens: "15:00", closes: "17:00" }),
-      expect.objectContaining({
-        dayOfWeek: ["https://schema.org/Thursday", "https://schema.org/Friday"],
-        opens: "10:00",
-        closes: "12:00",
-      }),
+      expect.objectContaining({ dayOfWeek: ["https://schema.org/Tuesday"], opens: "13:00", closes: "16:00" }),
     ]);
     expect(data.hospitalAffiliation).toEqual(
       expect.arrayContaining([{ "@type": "Hospital", name: "Western Visayas Medical Center" }]),
     );
+  });
+
+  it("leaves out the email while the site lists none", () => {
+    expect(physicianJsonLd()).not.toHaveProperty("email");
   });
 
   it("never includes review or rating markup", () => {
@@ -101,6 +102,29 @@ describe("profilePageJsonLd", () => {
           expect.objectContaining({ name: "Fellow, Philippine Orthopaedic Association (FPOA)" }),
         ],
         affiliation: [{ "@type": "Hospital", name: "Western Visayas Medical Center" }],
+      }),
+    );
+  });
+});
+
+describe("faqPageJsonLd", () => {
+  it("pairs each question with its answer", () => {
+    const data = faqPageJsonLd({
+      path: "/faq",
+      questions: [{ question: "Can I consult online?", answer: "Yes, by video." }],
+    });
+
+    expect(data).toEqual(
+      expect.objectContaining({
+        "@type": "FAQPage",
+        url: `${ORIGIN}/faq`,
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Can I consult online?",
+            acceptedAnswer: { "@type": "Answer", text: "Yes, by video." },
+          },
+        ],
       }),
     );
   });

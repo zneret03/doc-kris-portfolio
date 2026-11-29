@@ -1,6 +1,6 @@
 /* Hallmark · macrostructure: Split Studio (marketing) + Long Document (content) · tone: calm, clinical, quietly authoritative · anchor hue: teal 182°
  * genre: atmospheric · design-system: design.md · designed-as-app · theme: Clinical Midnight (owner's palette, OKLCH)
- * hues: teal 182° accent · cyan 234° hover + second bloom · type: Plus Jakarta Sans, roman
+ * hues: teal 182° accent · cyan 234° hover + second bloom · type: Newsreader display + Geist text, roman
  * nav: N5 floating pill · footer: Ft5 statement · enrichment: none, typography and photography only
  * slop: pass (42–45) · contrast: pass (40–41) · honest: pass (46; figures are the owner's, confirm before launch)
  * chrome: pass (47) · tokens: pass (48) · icons: pass (30) · responsive: pass (49) · mobile: pass (34, 49, 50–57)
@@ -16,7 +16,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-heading);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -52,35 +52,39 @@
 }
 
 /* Clinical Midnight type scale (DESIGN.md). Display and headline-xl have
-   mobile steps; pair them as `text-display-lg-mobile md:text-display-lg`. */
+   mobile steps; pair them as `text-display-lg-mobile md:text-display-lg`.
+   Display and headline sizes set in Newsreader (see the base layer), at
+   medium weight with gentler tracking than the sans needed; headline-sm
+   steps up in size and weight to make up for the serif's smaller x-height.
+   Small Geist sizes keep their tracking close to normal. */
 @theme {
   --text-display-lg: 3.5rem;
   --text-display-lg--line-height: 4rem;
-  --text-display-lg--letter-spacing: -0.03em;
-  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 500;
   --text-display-lg-mobile: 2.25rem;
   --text-display-lg-mobile--line-height: 2.75rem;
-  --text-display-lg-mobile--letter-spacing: -0.025em;
-  --text-display-lg-mobile--font-weight: 700;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-display-lg-mobile--font-weight: 500;
   --text-headline-xl: 2.5rem;
   --text-headline-xl--line-height: 3rem;
-  --text-headline-xl--letter-spacing: -0.02em;
-  --text-headline-xl--font-weight: 600;
+  --text-headline-xl--letter-spacing: -0.015em;
+  --text-headline-xl--font-weight: 500;
   --text-headline-xl-mobile: 1.75rem;
   --text-headline-xl-mobile--line-height: 2.25rem;
-  --text-headline-xl-mobile--letter-spacing: -0.015em;
-  --text-headline-xl-mobile--font-weight: 600;
+  --text-headline-xl-mobile--letter-spacing: -0.01em;
+  --text-headline-xl-mobile--font-weight: 500;
   --text-headline-lg: 2rem;
   --text-headline-lg--line-height: 2.5rem;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 500;
   --text-headline-md: 1.5rem;
   --text-headline-md--line-height: 2rem;
-  --text-headline-md--letter-spacing: -0.015em;
-  --text-headline-md--font-weight: 600;
-  --text-headline-sm: 1.25rem;
-  --text-headline-sm--line-height: 1.75rem;
-  --text-headline-sm--letter-spacing: -0.01em;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 500;
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.875rem;
+  --text-headline-sm--letter-spacing: -0.005em;
   --text-headline-sm--font-weight: 600;
   --text-title-md: 1.125rem;
   --text-title-md--line-height: 1.625rem;
@@ -92,18 +96,18 @@
   --text-body-md--line-height: 1.5rem;
   --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.25rem;
-  --text-body-sm--letter-spacing: 0.005em;
+  --text-body-sm--letter-spacing: 0;
   --text-label-lg: 0.875rem;
   --text-label-lg--line-height: 1.25rem;
-  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--letter-spacing: 0;
   --text-label-lg--font-weight: 600;
   --text-label-md: 0.75rem;
   --text-label-md--line-height: 1rem;
-  --text-label-md--letter-spacing: 0.04em;
+  --text-label-md--letter-spacing: 0.01em;
   --text-label-md--font-weight: 600;
   --text-label-sm: 0.6875rem;
   --text-label-sm--line-height: 0.875rem;
-  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm--letter-spacing: 0.02em;
   --text-label-sm--font-weight: 600;
 
   /* Elevation comes from surface lightness. The one shadow is the floating
@@ -183,6 +187,12 @@
   }
   html {
     @apply scroll-pt-28 font-sans;
+  }
+  /* The serif belongs to the type scale, not to heading tags: every display
+     and headline size sets in Newsreader, and title size and below stay in
+     Geist. :where() keeps this at zero specificity, so `font-sans` still wins. */
+  :where([class*="text-display-"], [class*="text-headline-"]) {
+    font-family: var(--font-heading);
   }
   /* Hallmark gate 51: long words in display type wrap instead of overflowing */
   h1,

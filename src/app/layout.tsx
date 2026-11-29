@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 
 import { AmbientGlow } from "@/components/ambient-glow";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -13,9 +13,18 @@ import { getSiteUrl, isIndexable } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+// Geist sets the text; Newsreader, a sharp roman serif, sets the display and
+// headline sizes and the wordmark. Its optical-size axis cuts finer detail
+// into the large sizes (design.md, Typography).
+const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
+});
+
+const newsreader = Newsreader({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
@@ -46,7 +55,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("dark h-full antialiased", plusJakartaSans.variable)}>
+    <html lang="en" className={cn("dark h-full antialiased", geist.variable, newsreader.variable)}>
       <body className="flex min-h-full flex-col">
         <AmbientGlow />
         <SkipLink />

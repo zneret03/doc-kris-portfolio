@@ -12,7 +12,7 @@ import { SpecialtyCards } from "@/features/specialties/components/specialty-card
 import { outcomes, specialties, specialtiesHeader } from "@/features/specialties/content";
 
 const title = `Orthopedic Services in ${site.location.locality}`;
-const description = `Sports medicine and arthroscopy, hip and knee replacement, ultrasound-guided injections and fracture care in ${site.location.locality}.`;
+const description = `Sports medicine and arthroscopy, hip and knee replacement, ultrasound-guided injections, fracture care and wound care in ${site.location.locality}.`;
 
 export const metadata = pageMetadata({ title, description, path: "/specialties" });
 

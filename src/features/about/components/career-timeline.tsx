@@ -14,7 +14,6 @@ export function CareerTimeline() {
             <p className="text-label-lg text-primary">
               {step.institution}, {step.place}
             </p>
-            <p className="text-body-sm text-muted-foreground">{step.period}</p>
             <p className="text-body-md leading-relaxed text-muted-foreground">{step.description}</p>
           </li>
         ))}

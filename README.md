@@ -1,17 +1,18 @@
 # doc-kris-portfolio
 
-Portfolio and consultation-booking website for Dr. Kris Raymund A. Francisco, MD, DPBO, FPOA, an orthopaedic surgeon in Iloilo City, built with Next.js 16, shadcn/ui and Tailwind CSS v4.
+Portfolio and consultation-booking website for Dr. Kris Raymund A. Francisco, MD, DPBO, FPOA, FPOSSM, an orthopaedic surgeon in Iloilo City, built with Next.js 16, shadcn/ui and Tailwind CSS v4.
 
-> **Content status.** Credentials, training, hospitals, awards and research come from the doctor's 2026 CV. Before launch, confirm the contact details, clinic address and hours, and replace the two illustration photos on the specialties page; see [Updating the content](#updating-the-content).
+> **Content status.** Credentials, training and hospitals come from the doctor's 2026 CV; the clinic phone, Tuesday hours, the POSSM fellowship, wound care and the other changes of November 2026 come from the doctor's notes. Before launch, confirm the clinic address, the wound-care scope and the drafted FAQ answers, and replace the two illustration photos on the specialties page; see [Updating the content](#updating-the-content).
 
 ## Pages
 
 | Route | What's on it |
 | --- | --- |
 | `/` | Hero, practice facts, core clinical focus, a featured testimonial (hidden until there is one), a consultation call to action |
-| `/about` | Background and approach, credentials, education and training, hospital affiliations, awards, research, continuing education |
-| `/specialties` | Specialties, diagnosis, who the practice helps, the care journey |
-| `/clinic` | Location, hours and access, phone and email, online booking through NowServing, testimonials (hidden until there are some) |
+| `/about` | Background and approach, credentials, education and training (no dates), hospital affiliations |
+| `/specialties` | Specialties (including wound care), diagnosis, who the practice helps, the care journey |
+| `/clinic` | Location with directions and the Google Maps listing, hours and access, phone (and email, once one is set), online booking through NowServing, testimonials (hidden until there are some) |
+| `/faq` | Frequently asked questions about booking, visits and treatment |
 | `/privacy`, `/medical-disclaimer` | Legal pages |
 
 The site also generates `sitemap.xml`, `robots.txt`, a web manifest, icons, a 404 page and a social share image for every page.
@@ -21,7 +22,7 @@ The site also generates `sitemap.xml`, `robots.txt`, a web manifest, icons, a 40
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack, Cache Components), React 19, TypeScript in strict mode
 - [Tailwind CSS v4](https://tailwindcss.com), configured in `src/app/globals.css` (there is no `tailwind.config`)
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com), with [Lucide](https://lucide.dev) icons
-- Plus Jakarta Sans through `next/font`
+- Newsreader (display and headline sizes) and Geist (text) through `next/font`
 - [Jest](https://jestjs.io) 30 and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 - Yarn 1
 
@@ -104,6 +105,8 @@ Pages in `src/app` stay thin and compose components from their feature folder. E
 | What | Where |
 | --- | --- |
 | Doctor's name, credentials and specialty, contact details, address, hours, availability, navigation | `src/config/site.ts` |
+| Email (hidden while `contact.email` is null) and the clinic's Google Business Profile link (`location.googleProfileUrl`; the hospital's Google Maps listing stands in until it's set) | `src/config/site.ts` |
+| FAQs | `src/features/faq/content.ts` |
 | Portrait | Add the image to `public/images/` and set `doctor.portrait` in `src/config/site.ts` |
 | Page copy, statistics and testimonials | `src/features/<page>/content.ts` |
 | Facility photos | `public/images/`; the clinic page has no photo row until real ones exist |
@@ -115,6 +118,7 @@ Before launch:
 - Back every statistic and outcome claim with evidence, or remove it.
 - Get written consent for each testimonial, and check that the jurisdiction allows testimonials at all. In Australia, for example, AHPRA prohibits testimonials about clinical care in health advertising.
 - Have the legal pages reviewed.
+- Have the doctor confirm the wound-care list on the specialties page and the drafted FAQ answers, and add answers on fees, HMOs, PhilHealth and referrals if patients should find them there.
 - Replace the illustration photos on the specialties page (an AI-generated sample and a stock crop) with real ones.
 
 The full launch checklist is in [`.claude/priorities-and-action-items.md`](.claude/priorities-and-action-items.md).

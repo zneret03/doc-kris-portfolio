@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
 import { brandColors, withAlpha } from "@/config/brand-colors";
+import { brandMark } from "@/config/brand-mark";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -20,12 +21,11 @@ export default function AppleIcon() {
           backgroundImage: `radial-gradient(circle at 50% 40%, ${withAlpha(brandColors.primary, 0.22)}, transparent 70%)`,
         }}
       >
-        <svg width="132" height="132" viewBox="0 0 32 32" fill="none">
+        <svg width="132" height="132" viewBox={brandMark.viewBox} fill="none">
           <path
-            d="M6 17h5l2.5-6 4 11 3-8 1.5 3H26"
+            d={brandMark.path}
             stroke={brandColors.primary}
-            strokeWidth="2.25"
-            strokeLinecap="round"
+            strokeWidth={brandMark.strokeWidth}
             strokeLinejoin="round"
           />
         </svg>

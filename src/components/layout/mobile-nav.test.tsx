@@ -39,9 +39,9 @@ describe("MobileNav", () => {
       "href",
       "https://seriousmd.com/doc/kris-raymund-francisco",
     );
-    expect(screen.getByRole("link", { name: "0943-497-7849" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "0949-824-9682" })).toHaveAttribute(
       "href",
-      "tel:+639434977849",
+      "tel:+639498249682",
     );
   });
 
