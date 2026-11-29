@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import {
@@ -57,7 +57,9 @@ describe("ConsultationForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Request appointment" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Request sent.");
+    // The live region is always rendered, so wait for the action's message,
+    // not for the region: the state update lands after the click resolves
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Request sent."));
   });
 
   it("shows errors next to the fields that need attention and keeps what was typed", async () => {
@@ -70,8 +72,9 @@ describe("ConsultationForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Request appointment" }));
 
-    const email = await screen.findByLabelText(/Email address/);
-    expect(email).toHaveAttribute("aria-invalid", "true");
+    // The field is always rendered, so wait for the action's result to mark it
+    const email = screen.getByLabelText(/Email address/);
+    await waitFor(() => expect(email).toHaveAttribute("aria-invalid", "true"));
     expect(email).toHaveAccessibleDescription("Enter an email like name@example.com.");
     expect(email).toHaveValue("kenneth@");
     expect(screen.getByLabelText(/Full name/)).toHaveValue("Kenneth Sterling");
