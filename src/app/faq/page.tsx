@@ -13,7 +13,7 @@ export const metadata = pageMetadata({ title, description, path: "/faq" });
 
 export default function FaqPage() {
   return (
-    <Container>
+    <Container className="pb-10">
       <FaqDocument intro={faqIntro} groups={faqGroups} />
       <JsonLd
         data={[

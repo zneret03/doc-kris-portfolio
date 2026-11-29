@@ -11,7 +11,7 @@ atmospheric — dark canvas, two quiet blooms, one accent, plain-English display
 ## Macrostructure family
 
 - **Marketing pages** (`/`, `/specialties`, `/clinic`): **Split Studio**. Content blocks divide the row: text on one side, proof (portrait, photography, a highlights list, the form) on the other, alternating direction down the page. Archetypes that vary per page: H2 split hero, T4 stat strip, F3 spec rows, T1 pull quote, F4 step sequence. No archetype repeats within a page.
-- **Content pages** (`/about`, `/faq`, `/privacy`, `/medical-disclaimer`): **Long Document**. A single 65ch column, inline section heads, typographic links instead of buttons. `/about` carries the portrait in a margin column on wide screens.
+- **Content pages** (`/about`, `/faq`, `/privacy`, `/medical-disclaimer`): **Long Document**. A single 65ch column, inline section heads, typographic links instead of buttons. `/about` carries the portrait in a margin column on wide screens. `/faq` hangs its group heads in the margin on wide screens (sticky at `top-28` while their answers scroll), and every answer leads with a one-line short answer in Newsreader under the question in Geist, the way a clinician gives the bottom line first. Its links sit inside the sentences, no trailing arrows, and only the emergency answer sits on a raised surface. No accordions: every answer is on the page.
 - **App pages**: none.
 
 ## Theme

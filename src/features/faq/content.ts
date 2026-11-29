@@ -1,23 +1,30 @@
-import { doctorName, formatAddressLines, site, telHref } from "@/config/site";
+import { directionsUrl, mapsUrl, site, telHref } from "@/config/site";
 
 // Drafted in November 2026 from facts already on the site, for Dr. Francisco
 // to review before launch. Questions about fees, HMOs, PhilHealth and
 // referrals wait for the doctor's own answers.
 
 export type FaqLink =
-  /** Booking on SeriousMD or NowServing, in a new tab named for screen readers */
-  | { kind: "booking"; href: string; label: string; service: string }
+  /** Leaves the site in a new tab; `site` names the destination for screen readers */
+  | { kind: "external"; href: string; label: string; site: string }
   /** A page on this site */
   | { kind: "page"; href: string; label: string }
   | { kind: "phone"; href: string; label: string };
+
+/** Running text: plain words and links, in reading order */
+export type Inline = string | FaqLink;
 
 export type Faq = {
   /** Anchor, so a question can be linked as /faq#<id> */
   id: string;
   question: string;
-  answer: string[];
+  /** The answer in a line, set large: what the patient needs to know first */
+  short: string;
+  /** The details, one array of runs per paragraph */
+  details?: Inline[][];
   list?: string[];
-  links?: FaqLink[];
+  /** Safety information, set apart on a raised surface */
+  urgent?: boolean;
 };
 
 export type FaqGroup = { id: string; title: string; faqs: Faq[] };
@@ -26,15 +33,15 @@ const { contact, doctor, location } = site;
 const drName = `Dr. ${doctor.familyName}`;
 const hours = site.hours.map((row) => `${row.label}, ${row.value}`).join("; ");
 const languages = `${doctor.languages.slice(0, -1).join(", ")} or ${doctor.languages.at(-1)}`;
-const phoneLink: FaqLink = {
-  kind: "phone",
-  href: telHref(contact.phone),
-  label: `Call ${contact.phone.display}`,
-};
+const phone: FaqLink = { kind: "phone", href: telHref(contact.phone), label: contact.phone.display };
 
-export const faqIntro = {
+export const faqIntro: { title: string; description: Inline[] } = {
   title: "Frequently asked questions",
-  description: `What patients ask most about booking, clinic visits and treatment with ${doctorName}.`,
+  description: [
+    `What patients ask before seeing ${drName}. If your question isn't here, call the clinic at `,
+    phone,
+    ".",
+  ],
 };
 
 export const faqGroups: FaqGroup[] = [
@@ -45,47 +52,70 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "how-to-book",
         question: "How do I book a consultation?",
-        answer: [`Book online on ${drName}'s SeriousMD page, or call ${contact.phone.display}.`],
-        links: [
-          { kind: "booking", href: site.bookingHref, label: "Book on SeriousMD", service: "SeriousMD" },
-          phoneLink,
+        short: "Online or by phone.",
+        details: [
+          [
+            "Book on ",
+            { kind: "external", href: site.bookingHref, label: `${drName}'s SeriousMD page`, site: "SeriousMD" },
+            ", or call ",
+            phone,
+            ".",
+          ],
         ],
       },
       {
         id: "online-consultation",
         question: "Can I consult online?",
-        answer: [
-          "Yes. Video consultations are booked on NowServing, SeriousMD's booking service. You answer a few questions first, and the consultation itself happens in the NowServing app.",
-        ],
-        links: [
-          {
-            kind: "booking",
-            href: site.onlineBookingHref,
-            label: "Book an online consultation",
-            service: "NowServing",
-          },
+        short: "Yes, by video.",
+        details: [
+          [
+            "Video consultations are booked on ",
+            { kind: "external", href: site.onlineBookingHref, label: "NowServing", site: "NowServing" },
+            ", SeriousMD's booking service. You answer a few questions first, and the consultation itself happens in the NowServing app.",
+          ],
         ],
       },
       {
-        id: "clinic-location-and-hours",
-        question: `Where is the clinic, and when is ${drName} there?`,
-        answer: [
-          `The orthopaedic clinic is on the 3rd floor of ${location.name}, ${formatAddressLines().join(", ")}, with lift access from the main lobby.`,
-          `Clinic hours: ${hours}.`,
+        id: "clinic-hours",
+        question: `When is ${drName} in clinic?`,
+        short: `${hours}.`,
+      },
+      {
+        id: "clinic-location",
+        question: "Where is the clinic?",
+        short: `${location.name}, 3rd floor.`,
+        details: [
+          [
+            `${location.streetAddress}, ${location.locality}. Ask at the main lobby for the orthopaedic clinic; there's lift access to the 3rd floor. `,
+            { kind: "external", href: mapsUrl(), label: "See it on Google Maps", site: "Google Maps" },
+            " or ",
+            { kind: "external", href: directionsUrl(), label: "get directions", site: "Google Maps" },
+            ".",
+          ],
         ],
-        links: [{ kind: "page", href: "/clinic", label: "Clinic details and directions" }],
       },
       {
         id: "what-to-bring",
-        question: "What should I bring to my first consultation?",
-        answer: [
-          "Any X-rays and MRI scans you've had, with their reports, so they can be reviewed at the consultation.",
-        ],
+        question: "What should I bring?",
+        short: "Your X-rays and MRI scans.",
+        details: [["Bring any you've had, with their reports, so they can be reviewed at your consultation."]],
       },
       {
         id: "languages",
         question: `Can I talk to ${drName} in Ilonggo or Filipino?`,
-        answer: [`Yes. Consultations are in ${languages}.`],
+        short: "Yes.",
+        details: [[`Consultations are in ${languages}.`]],
+      },
+      {
+        id: "emergencies",
+        question: "What if it's an emergency?",
+        short: "Go to the nearest emergency department.",
+        details: [
+          [
+            `Or call ${contact.emergencyNumber}. Don't wait for a clinic day or an online consultation.`,
+          ],
+        ],
+        urgent: true,
       },
     ],
   },
@@ -96,51 +126,52 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "conditions-treated",
         question: `What does ${drName} treat?`,
-        answer: [
-          "Sports injuries, joint pain and arthritis, broken bones, and wounds that are slow to heal. Treatment ranges from ultrasound-guided injections and casting to keyhole surgery and hip and knee replacement.",
-        ],
-        links: [{ kind: "page", href: "/specialties", label: "Specialties and services" }],
-      },
-      {
-        id: "surgery",
-        question: "Will I need surgery?",
-        answer: [
-          "Not necessarily. Treatment starts with the least invasive option that will work: medicine, physiotherapy, bracing or an ultrasound-guided injection. Surgery is offered when it's the better option, and every step is explained before you decide.",
-        ],
-      },
-      {
-        id: "second-opinion",
-        question: "Can I get a second opinion before surgery?",
-        answer: [
-          `Yes. Bring your X-rays, MRI scans and reports, and ${drName} will review them with you and explain every option.`,
+        short: "Sports injuries, arthritis, fractures and wounds.",
+        details: [
+          [
+            "Treatment ranges from ultrasound-guided injections and casting to keyhole surgery and hip and knee replacement. Each one is explained on the ",
+            { kind: "page", href: "/specialties", label: "specialties page" },
+            ".",
+          ],
         ],
       },
       {
         id: "hospitals",
         question: `Which hospitals is ${drName} affiliated with?`,
-        answer: [`${drName} is an orthopaedic consultant at these hospitals:`],
+        short: `${site.hospitals.length} hospitals.`,
+        details: [[`${drName} is an orthopaedic consultant at:`]],
         list: [...site.hospitals],
       },
       {
-        id: "emergencies",
-        question: "What should I do in an emergency?",
-        answer: [
-          `For a serious injury that can't wait, call ${contact.emergencyNumber} or go to the nearest emergency department. Don't wait for a clinic appointment or an online consultation.`,
+        id: "second-opinion",
+        question: "Can I get a second opinion before surgery?",
+        short: "Yes. Bring your scans.",
+        details: [
+          [`${drName} will go through your X-rays, MRI and reports with you and explain every option.`],
+        ],
+      },
+      {
+        id: "surgery",
+        question: "Will I need surgery?",
+        short: "Not necessarily.",
+        details: [
+          [
+            "Treatment starts with the least invasive option that will work: medicine, physiotherapy, bracing or an ultrasound-guided injection. Surgery is offered when it's the better option, and every step is explained before you decide.",
+          ],
         ],
       },
     ],
   },
 ];
 
-export const faqClosing = {
-  title: "Still have a question?",
-  description: `Call the clinic, or book a consultation and ask ${drName} in person.`,
-  cta: "Book a consultation",
-  phone: phoneLink,
-};
+/** Running text without markup: link labels stand in for the links */
+export function plainText(runs: Inline[]) {
+  return runs.map((run) => (typeof run === "string" ? run : run.label)).join("");
+}
 
-/** An answer as plain text, for structured data: the page's words without markup */
+/** An answer as plain text for structured data: exactly the page's words */
 export function answerText(faq: Faq) {
+  const details = (faq.details ?? []).map(plainText);
   const list = faq.list ? [`${faq.list.join("; ")}.`] : [];
-  return [...faq.answer, ...list].join(" ");
+  return [faq.short, ...details, ...list].join(" ");
 }

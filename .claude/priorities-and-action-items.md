@@ -16,7 +16,7 @@ Legend: `[x]` done · `[ ]` to do · **P0** blocks launch · **P1** soon after l
 | About & Credentials       | `/about`       | Intro with portrait, background and approach, credentials (4), education and training (5, no dates), hospital affiliations (9), consult CTA. Awards, research and continuing education were removed at the doctor's request (2026-11-29) |
 | Specialties & Services    | `/specialties` | Header (outcome strip hidden until figures are verified), specialties (5, wound care added 2026-11-29), diagnosis, who we help (3), care journey (3 steps), inquiries CTA |
 | Clinic & Booking          | `/clinic`      | Header with availability; location (with directions and the Google Maps listing), hours, access and contacts beside the NowServing booking card; testimonials (hidden while empty). The facility gallery is gone until real photos exist, and the request form is parked |
-| FAQs                      | `/faq`         | Not in the mockups; added 2026-11-29. Long Document: booking and visits (5), treatment (5), closing call to action, FAQPage structured data |
+| FAQs                      | `/faq`         | Not in the mockups; added 2026-11-29. Long Document with sticky hanging group heads: booking and visits (7, the emergency answer on a raised panel) and treatment (4). Each answer leads with a one-line short answer in Newsreader; links sit inside the sentences. FAQPage structured data |
 
 Supporting routes, not in the mockups but needed: `/privacy`, `/medical-disclaimer`, a 404 page, `sitemap.xml`, `robots.txt`, a web manifest, icons, and an Open Graph image for every page.
 
